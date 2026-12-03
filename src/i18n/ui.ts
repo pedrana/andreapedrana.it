@@ -1,69 +1,76 @@
 import type { Localized } from './index';
 
-/** Interface texts (labels, headings, buttons). English to be completed in phase 2. */
+/** Interface texts (labels, headings, buttons). */
 export const ui = {
-  metaTitle: { it: 'Andrea Pedrana — Software Engineer' },
+  metaTitle: { it: 'Andrea Pedrana — Software Engineer', en: 'Andrea Pedrana — Software Engineer' },
   metaDescription: {
     it: 'Andrea Pedrana, software engineer in Freeloop con un dottorato in sensori indossabili. Percorso, competenze, ricerca e corsa.',
+    en: 'Andrea Pedrana, software engineer at Freeloop with a PhD in wearable sensors. Career, skills, research and running.',
   },
-  skipLink: { it: 'Vai al contenuto' },
-  navLabel: { it: 'Principale' },
-  langLabel: { it: 'Lingua' },
-  socialLabel: { it: 'Social' },
+  skipLink: { it: 'Vai al contenuto', en: 'Skip to content' },
+  navLabel: { it: 'Principale', en: 'Main' },
+  langLabel: { it: 'Lingua', en: 'Language' },
+  socialLabel: { it: 'Social', en: 'Social' },
 
   nav: {
-    about: { it: 'Chi sono' },
-    journey: { it: 'Percorso' },
-    skills: { it: 'Competenze' },
-    research: { it: 'Ricerca' },
-    running: { it: 'Corsa' },
-    contact: { it: 'Contatti' },
+    about: { it: 'Chi sono', en: 'About' },
+    journey: { it: 'Percorso', en: 'Journey' },
+    skills: { it: 'Competenze', en: 'Skills' },
+    research: { it: 'Ricerca', en: 'Research' },
+    running: { it: 'Corsa', en: 'Running' },
+    contact: { it: 'Contatti', en: 'Contact' },
   },
 
   hero: {
-    kicker: { it: '// SOFTWARE ENGINEER · PHD' },
-    journeyCta: { it: 'Il mio percorso' },
-    cvCta: { it: 'Scarica il CV' },
+    kicker: { it: '// SOFTWARE ENGINEER · PHD', en: '// SOFTWARE ENGINEER · PHD' },
+    journeyCta: { it: 'Il mio percorso', en: 'My journey' },
+    cvCta: { it: 'Scarica il CV', en: 'Download my CV' },
   },
 
   about: {
-    kicker: { it: '// RISCALDAMENTO' },
-    title: { it: 'Chi sono' },
+    kicker: { it: '// RISCALDAMENTO', en: '// WARM-UP' },
+    title: { it: 'Chi sono', en: 'About me' },
   },
 
   journey: {
-    title: { it: 'Il percorso' },
-    intro: { it: 'Una carriera a tappe, come una gara lunga.' },
+    title: { it: 'Il percorso', en: 'The journey' },
+    intro: { it: 'Una carriera a tappe, come una gara lunga.', en: 'A career in stages, like a long race.' },
   },
 
   skills: {
-    title: { it: 'Attrezzatura' },
-    intro: { it: 'Quello che porto in gara ogni giorno.' },
+    title: { it: 'Attrezzatura', en: 'Gear' },
+    intro: { it: 'Quello che porto in gara ogni giorno.', en: 'What I take to the start line every day.' },
   },
 
   running: {
-    kicker: { it: "// FUORI DALL'UFFICIO" },
-    title: { it: 'Si corre.' },
-    intro: { it: 'La corsa è il mio modo di staccare. Qui sotto i miei record personali, con i tempi ufficiali di gara.' },
-    updated: { it: 'Aggiornato a' },
-    stravaCta: { it: 'Seguimi su Strava' },
-    tableCaption: { it: 'Record personali' },
-    colDistance: { it: 'Distanza' },
-    colTime: { it: 'Tempo' },
-    colDate: { it: 'Data' },
+    kicker: { it: "// FUORI DALL'UFFICIO", en: '// AWAY FROM THE DESK' },
+    title: { it: 'Si corre.', en: "Let's run." },
+    intro: {
+      it: 'La corsa è il mio modo di staccare. Qui sotto i miei record personali, con i tempi ufficiali di gara.',
+      en: 'Running is how I switch off. Below are my personal bests, with official race times.',
+    },
+    updated: { it: 'Aggiornato a', en: 'Updated' },
+    stravaCta: { it: 'Seguimi su Strava', en: 'Follow me on Strava' },
+    tableCaption: { it: 'Record personali', en: 'Personal bests' },
+    colDistance: { it: 'Distanza', en: 'Distance' },
+    colTime: { it: 'Tempo', en: 'Time' },
+    colDate: { it: 'Data', en: 'Date' },
   },
 
   research: {
-    title: { it: 'Ricerca' },
-    intro: { it: 'Dagli anni del dottorato: sensori indossabili, tessuti conduttivi, telemedicina.' },
-    publication: { it: 'Pubblicazione' },
-    thesis: { it: 'Tesi di dottorato' },
+    title: { it: 'Ricerca', en: 'Research' },
+    intro: {
+      it: 'Dagli anni del dottorato: sensori indossabili, tessuti conduttivi, telemedicina.',
+      en: 'From my PhD years: wearable sensors, conductive textiles, telemedicine.',
+    },
+    publication: { it: 'Pubblicazione', en: 'Paper' },
+    thesis: { it: 'Tesi di dottorato', en: 'PhD thesis' },
   },
 
   finish: {
-    kicker: { it: '// TRAGUARDO' },
-    title: { it: 'Scrivimi.' },
-    linkedinCta: { it: 'Scrivimi su LinkedIn' },
-    cvCta: { it: 'CV (PDF)' },
+    kicker: { it: '// TRAGUARDO', en: '// FINISH LINE' },
+    title: { it: 'Scrivimi.', en: 'Get in touch.' },
+    linkedinCta: { it: 'Scrivimi su LinkedIn', en: 'Message me on LinkedIn' },
+    cvCta: { it: 'CV (PDF)', en: 'CV (PDF)' },
   },
 } satisfies Record<string, Localized | Record<string, Localized>>;

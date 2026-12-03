@@ -26,7 +26,7 @@ const { locale } = Astro.props;
               <li class="entry">
                 <h3 class="title">{t(entry.title, locale)}</h3>
                 <p class="mono org">
-                  {entry.orgUrl ? <a href={entry.orgUrl}>{entry.org}</a> : entry.org} · {t(entry.period, locale)}
+                  {entry.orgUrl ? <a href={entry.orgUrl}>{t(entry.org, locale)}</a> : t(entry.org, locale)} · {t(entry.period, locale)}
                 </p>
                 {entry.description && <p class="detail">{t(entry.description, locale)}</p>}
               </li>

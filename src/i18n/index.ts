@@ -2,13 +2,13 @@ export const locales = ['it', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'it';
 
-/** A text in every language; `en` falls back to `it` until it is translated. */
-export type Localized = { it: string; en?: string };
+/** A text in every language. */
+export type Localized = { it: string; en: string };
 
 /** Pick the text for a locale. Plain strings are language-neutral (names, titles, times). */
 export function t(value: Localized | string, locale: Locale): string {
   if (typeof value === 'string') return value;
-  return value[locale] ?? value.it;
+  return value[locale];
 }
 
 /** Root path of each locale's home page. */

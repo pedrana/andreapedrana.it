@@ -24,7 +24,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           {pub.url ? <a href={pub.url}>{pub.title}</a> : pub.title}
         </h3>
         <span class="mono meta">
-          <span>{[t(pub.thesis ? ui.research.thesis : ui.research.publication, locale), pub.year, pub.venue].filter(Boolean).join(' · ')}</span>
+          <span>{[t(pub.thesis ? ui.research.thesis : ui.research.publication, locale), pub.year, pub.venue && t(pub.venue, locale)].filter(Boolean).join(' · ')}</span>
           {pub.url && (
             <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
           )}

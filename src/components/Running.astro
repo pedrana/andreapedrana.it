@@ -9,6 +9,8 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+// the most recent record is highlighted (compare YYYY-MM: dates may omit the day)
+const latest = running.records.reduce((a, b) => (b.date.slice(0, 7) > a.date.slice(0, 7) ? b : a));
 ---
 
 <section id="corsa" class="running" aria-labelledby="running-title">
@@ -32,7 +34,7 @@ const { locale } = Astro.props;
         </thead>
         <tbody>
           {running.records.map((record) => (
-            <tr class:list={{ highlight: 'highlight' in record && record.highlight }}>
+            <tr class:list={{ highlight: record === latest }}>
               <th scope="row">{t(record.distance, locale)}</th>
               <td class="num time">{record.time}</td>
               <td class="num date">{formatMonth(record.date, locale)}</td>
