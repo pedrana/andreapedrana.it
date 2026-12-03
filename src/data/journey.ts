@@ -32,8 +32,8 @@ export const journey: Stage[] = [
         org: unibg,
         period: '2014 — 2016',
         description: {
-          it: '110/110 con lode. Tesi: caratterizzazione e sviluppo di elettronica indossabile per la misura di biopotenziali.',
-          en: '110/110 cum laude. Thesis: characterisation and development of wearable electronics for biopotential measurement.',
+          it: '110/110 con lode. Tesi: “Caratterizzazione e sviluppo di elettronica indossabile per la misura di biopotenziali”.',
+          en: '110/110 cum laude. Thesis: “Characterisation and development of wearable electronics for biopotential measurement”.',
         },
       },
       {
@@ -41,8 +41,8 @@ export const journey: Stage[] = [
         org: unibg,
         period: '2011 — 2015',
         description: {
-          it: "Tesi: un'applicazione Android per il monitoraggio della camminata con sensori inerziali.",
-          en: 'Thesis: an Android app for gait monitoring with inertial sensors.',
+          it: "Tesi: “Sviluppo di un'applicazione Android per il monitoraggio della camminata mediante l'impiego di sensori inerziali”.",
+          en: 'Thesis: “Development of an Android application for gait monitoring using inertial sensors”.',
         },
       },
     ],
