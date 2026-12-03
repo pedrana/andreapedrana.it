@@ -2,7 +2,7 @@ import type { Localized } from './index';
 
 /** Interface texts (labels, headings, buttons). */
 export const ui = {
-  metaTitle: { it: 'Andrea Pedrana — Software Engineer', en: 'Andrea Pedrana — Software Engineer' },
+  metaTitle: { it: 'Andrea Pedrana | Software Engineer', en: 'Andrea Pedrana | Software Engineer' },
   metaDescription: {
     it: 'Andrea Pedrana, software engineer in Freeloop con un dottorato in sensori indossabili. Percorso, competenze, ricerca e corsa.',
     en: 'Andrea Pedrana, software engineer at Freeloop with a PhD in wearable sensors. Career, skills, research and running.',
