@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  Source of public/og-image.png (1200x630, social preview).
+  Render it with a headless browser, from the repository root:
+  msedge --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=public/og-image.png scripts/og-image.html
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: 'Archivo';
+    src: url('../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2') format('woff2');
+    font-weight: 700;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #b23a26;
+    color: #fff;
+    font-family: 'Archivo', sans-serif;
+  }
+  .text {
+    position: absolute;
+    left: 72px;
+    top: 130px;
+    width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .kicker, .url {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+  }
+  h1 {
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: 104px;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .url {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 12px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #f4c430;
+    color: #1f1b16;
+  }
+  .bib {
+    position: absolute;
+    right: 72px;
+    top: 112px;
+    width: 360px;
+    padding: 18px;
+    border-radius: 14px;
+    background: #fff;
+    color: #1f1b16;
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.25);
+    transform: rotate(-4deg);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  .pin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #c9bfb2; }
+  .event { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; }
+  .strip {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #f4c430;
+    text-align: center;
+    font-weight: 800;
+    font-stretch: 125%;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+  }
+  .number {
+    text-align: center;
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: 150px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .name {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: 30px;
+    letter-spacing: 0.06em;
+  }
+  .flag { display: inline-flex; width: 36px; height: 24px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15); }
+  .flag span { flex: 1; }
+  .flag span:nth-child(1) { background: #009246; }
+  .flag span:nth-child(2) { background: #fff; }
+  .flag span:nth-child(3) { background: #ce2b37; }
+  .checkered {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 32px;
+    background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / 32px 32px;
+  }
+</style>
+</head>
+<body>
+  <div class="text">
+    <p class="kicker">// SOFTWARE ENGINEER · PHD</p>
+    <h1>Andrea<br>Pedrana</h1>
+    <p class="url">andreapedrana.it</p>
+  </div>
+  <div class="bib">
+    <div class="row"><span class="pin"></span><span class="event">CAREER RUN</span><span class="pin"></span></div>
+    <div class="strip">SOFTWARE ENGINEER</div>
+    <div class="number">42</div>
+    <div class="name"><span class="flag"><span></span><span></span><span></span></span>ANDREA</div>
+    <div class="row"><span class="pin"></span><span class="event">IT · EN</span><span class="pin"></span></div>
+  </div>
+  <div class="checkered"></div>
+</body>
+</html>

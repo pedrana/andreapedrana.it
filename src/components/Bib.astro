@@ -1,5 +1,12 @@
 ---
 import { profile } from '../data/profile';
+
+interface Props {
+  /** Number printed on the bib; defaults to the profile's one. */
+  number?: string;
+}
+
+const { number = profile.bibNumber } = Astro.props;
 ---
 
 <!-- Decorative race bib: hidden from assistive technology, the same info is in the hero text. -->
@@ -10,7 +17,7 @@ import { profile } from '../data/profile';
     <span class="pin"></span>
   </div>
   <div class="strip">{profile.role.toUpperCase()}</div>
-  <div class="number">{profile.bibNumber}</div>
+  <div class="number">{number}</div>
   <div class="name">
     <span class="flag"><span></span><span></span><span></span></span>
     {profile.firstName.toUpperCase()}

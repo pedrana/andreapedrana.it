@@ -15,9 +15,19 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Smooth cross-fade between pages (e.g. switching language), no JavaScript needed.
+   Browsers without support just navigate normally. */
+@view-transition {
+  navigation: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  @view-transition {
+    navigation: none;
   }
 }
 

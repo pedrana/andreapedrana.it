@@ -1,17 +1,29 @@
 ---
 import '../styles/global.css';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import mono400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import mono700 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2?url';
 import { locales, homePath, t, type Locale } from '../i18n';
 import { ui } from '../i18n/ui';
 
 interface Props {
   locale: Locale;
+  /** Overrides the default page title. */
+  title?: string;
+  /** Overrides the default meta description. */
+  description?: string;
+  /** Pages that must not be indexed (404): no canonical, alternates or social tags. */
+  noindex?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, title = t(ui.metaTitle, locale), description = t(ui.metaDescription, locale), noindex = false } =
+  Astro.props;
 const site = Astro.site ?? new URL('https://andreapedrana.it');
 const canonical = new URL(homePath(locale), site);
-const title = t(ui.metaTitle, locale);
-const description = t(ui.metaDescription, locale);
+const ogImage = new URL('/og-image.png', site);
+const ogLocales: Record<Locale, string> = { it: 'it_IT', en: 'en_GB' };
+// Fonts used above the fold: preloading them avoids a flash of fallback text on navigation.
+const preloadFonts = [archivo, mono400, mono700];
 ---
 
 <!doctype html>
@@ -21,16 +33,31 @@ const description = t(ui.metaDescription, locale);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), site)} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(homePath('it'), site)} />
+    {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#b23a26" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={locale === 'it' ? 'it_IT' : 'en_GB'} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), site)} />)}
+        <link rel="alternate" hreflang="x-default" href={new URL(homePath('it'), site)} />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Andrea Pedrana" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Andrea Pedrana — Software Engineer" />
+        <meta property="og:locale" content={ogLocales[locale]} />
+        {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocales[l]} />)}
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>

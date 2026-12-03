@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Bib from '../components/Bib.astro';
+import { homePath } from '../i18n';
+
+// GitHub Pages serves this page for every missing path, in any language: it speaks both.
+---
+
+<Base locale="it" title="Percorso sbagliato · Wrong turn — Andrea Pedrana" noindex>
+  <main id="main" class="lost">
+    <div class="container inner">
+      <a class="logo" href={homePath('it')}>A·P</a>
+      <div class="intro">
+        <div class="text">
+          <p class="mono kicker">// ERRORE 404 · ERROR 404</p>
+          <h1>Hai sbagliato percorso.</h1>
+          <p class="tagline">Questa pagina non è sul tracciato.</p>
+          <p class="tagline en" lang="en">Wrong turn: this page is off course.</p>
+          <div class="actions">
+            <a class="btn btn-accent" href={homePath('it')}>Torna alla partenza</a>
+            <a class="btn btn-outline" href={homePath('en')} lang="en">Back to the start</a>
+          </div>
+        </div>
+        <Bib number="404" />
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .lost {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--hero);
+    color: var(--on-hero);
+    overflow-x: clip;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+    padding-block: 1.5rem 6rem;
+  }
+
+  .logo {
+    align-self: flex-start;
+    padding: 0.625rem 0;
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3.5rem;
+  }
+
+  .text {
+    flex: 1 1 32rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .kicker {
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+  }
+
+  h1 {
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .tagline {
+    font-size: 1.375rem;
+    line-height: 1.45;
+  }
+
+  .en {
+    opacity: 0.85;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 40rem) {
+    .inner {
+      gap: 3rem;
+      padding-bottom: 4.5rem;
+    }
+  }
+</style>
