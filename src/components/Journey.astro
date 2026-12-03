@@ -20,9 +20,18 @@ const { locale } = Astro.props;
       <li class:list={['stage', { current: stage.current, last: i === journey.length - 1 }]}>
         <span class="mono km">{stage.km}</span>
         <div class="body">
-          <span class="mono when">{stage.years} · {t(stage.label, locale)}</span>
-          <h3 class="title">{t(stage.title, locale)}</h3>
-          <p class="detail">{t(stage.detail, locale)}</p>
+          <span class="mono when">{t(stage.years, locale)} · {t(stage.label, locale)}</span>
+          <ul class="entries">
+            {stage.entries.map((entry) => (
+              <li class="entry">
+                <h3 class="title">{t(entry.title, locale)}</h3>
+                <p class="mono org">
+                  {entry.orgUrl ? <a href={entry.orgUrl}>{entry.org}</a> : entry.org} · {t(entry.period, locale)}
+                </p>
+                {entry.description && <p class="detail">{t(entry.description, locale)}</p>}
+              </li>
+            ))}
+          </ul>
         </div>
       </li>
     ))}
@@ -85,11 +94,32 @@ const { locale } = Astro.props;
     color: var(--muted);
   }
 
+  .entries {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .entry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 44rem;
+  }
+
   .title {
     font-weight: 800;
     font-stretch: 112%;
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     line-height: 1.15;
+  }
+
+  .org {
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 
   .detail {
@@ -121,7 +151,7 @@ const { locale } = Astro.props;
     }
 
     .title {
-      font-size: 1.375rem;
+      font-size: 1.25rem;
     }
   }
 </style>

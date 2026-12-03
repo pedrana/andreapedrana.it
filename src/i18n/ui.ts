@@ -12,6 +12,7 @@ export const ui = {
   socialLabel: { it: 'Social' },
 
   nav: {
+    about: { it: 'Chi sono' },
     journey: { it: 'Percorso' },
     skills: { it: 'Competenze' },
     research: { it: 'Ricerca' },
@@ -23,6 +24,11 @@ export const ui = {
     kicker: { it: '// SOFTWARE ENGINEER · PHD' },
     journeyCta: { it: 'Il mio percorso' },
     cvCta: { it: 'Scarica il CV' },
+  },
+
+  about: {
+    kicker: { it: '// RISCALDAMENTO' },
+    title: { it: 'Chi sono' },
   },
 
   journey: {
@@ -38,10 +44,10 @@ export const ui = {
   running: {
     kicker: { it: "// FUORI DALL'UFFICIO" },
     title: { it: 'Si corre.' },
-    intro: { it: 'La corsa è il mio modo di staccare. Qui sotto i record personali, presi da Strava.' },
+    intro: { it: 'La corsa è il mio modo di staccare. Qui sotto i miei record personali, con i tempi ufficiali di gara.' },
     updated: { it: 'Aggiornato a' },
     stravaCta: { it: 'Seguimi su Strava' },
-    tableCaption: { it: 'Classifica personale' },
+    tableCaption: { it: 'Record personali' },
     colDistance: { it: 'Distanza' },
     colTime: { it: 'Tempo' },
     colDate: { it: 'Data' },
@@ -51,6 +57,7 @@ export const ui = {
     title: { it: 'Ricerca' },
     intro: { it: 'Dagli anni del dottorato: sensori indossabili, tessuti conduttivi, telemedicina.' },
     publication: { it: 'Pubblicazione' },
+    thesis: { it: 'Tesi di dottorato' },
   },
 
   finish: {

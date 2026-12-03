@@ -9,6 +9,7 @@ interface Props {
 const { locale } = Astro.props;
 const home = homePath(locale);
 const navItems = [
+  { href: '#chi-sono', label: ui.nav.about },
   { href: '#percorso', label: ui.nav.journey },
   { href: '#attrezzatura', label: ui.nav.skills },
   { href: '#ricerca', label: ui.nav.research },

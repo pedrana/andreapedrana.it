@@ -4,19 +4,19 @@ export type SkillGroup = { label: Localized; items: (Localized | string)[] };
 
 export const skills: SkillGroup[] = [
   {
-    label: { it: 'Software' },
-    items: [{ it: 'App desktop e mobile' }, 'Python'],
+    label: { it: 'Desktop' },
+    items: ['.NET', 'C#', 'WinUI', 'WinForms'],
   },
   {
-    label: { it: 'Embedded' },
-    items: ['Firmware', 'Linux embedded', 'Yocto Project'],
+    label: { it: 'Mobile e web' },
+    items: ['Android', 'Kotlin', 'Java', 'React'],
   },
   {
-    label: { it: 'Ricerca' },
-    items: [{ it: 'Sensori indossabili' }, { it: 'Biosegnali (ECG)' }, 'IoT'],
+    label: { it: 'Embedded e ricerca' },
+    items: [{ it: 'Firmware in C' }, 'STM32', { it: 'Circuiti stampati' }, { it: 'Sensori indossabili' }],
   },
   {
     label: { it: 'Lingue e altro' },
-    items: ['Italiano', { it: 'English (professionale)' }, 'Public speaking'],
+    items: ['Italiano', 'English', 'Public speaking'],
   },
 ];
