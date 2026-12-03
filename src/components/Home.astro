@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Journey from './Journey.astro';
+import Skills from './Skills.astro';
+import Running from './Running.astro';
+import Research from './Research.astro';
+import Finish from './Finish.astro';
+import type { Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<Base locale={locale}>
+  <Hero locale={locale} />
+  <main id="main">
+    <Journey locale={locale} />
+    <Skills locale={locale} />
+    <Running locale={locale} />
+    <Research locale={locale} />
+  </main>
+  <Finish locale={locale} />
+</Base>

@@ -1,0 +1,32 @@
+/* Palette "Pista" — tartan red, lane yellow, infield green. Change colours here only. */
+:root {
+  --bg: #fbf8f3;
+  --ink: #1f1b16;
+  --muted: #5a5147;
+  --line: #d9cebf;
+  --alt: #f2ebe0;
+  --card: #ffffff;
+
+  --hero: #b23a26;
+  --on-hero: #ffffff;
+  --hero-line: #de9a8e;
+
+  --accent: #f4c430;
+  --on-accent: #1f1b16;
+
+  --dark: #1f3d30;
+  --on-dark: #ffffff;
+  --dark-muted: #bfd1c7;
+  --dark-line: #3d5e50;
+
+  --bib: #ffffff;
+  --bib-ink: #1f1b16;
+  --bib-pin: #a89f94;
+
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --container: 75rem;
+  --gutter: 1.5rem;
+  --radius: 0.75rem;
+}

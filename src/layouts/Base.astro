@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import { locales, homePath, t, type Locale } from '../i18n';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const site = Astro.site ?? new URL('https://andreapedrana.it');
+const canonical = new URL(homePath(locale), site);
+const title = t(ui.metaTitle, locale);
+const description = t(ui.metaDescription, locale);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath(l), site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(homePath('it'), site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#b23a26" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'it' ? 'it_IT' : 'en_GB'} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t(ui.skipLink, locale)}</a>
+    <slot />
+  </body>
+</html>

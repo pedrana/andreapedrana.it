@@ -1,0 +1,89 @@
+---
+import { t, type Locale } from '../i18n';
+import { ui } from '../i18n/ui';
+import { publications } from '../data/publications';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="ricerca" class="container research" aria-labelledby="research-title">
+  <div class="head">
+    <h2 id="research-title" class="section-title">{t(ui.research.title, locale)}</h2>
+    <p class="section-intro">{t(ui.research.intro, locale)}</p>
+  </div>
+  <ol class="grid">
+    {publications.map((pub, i) => (
+      <li class="card">
+        <span class="mono topic">{pad(i + 1)} · {t(pub.topic, locale)}</span>
+        <h3 class="title">
+          {pub.url ? <a href={pub.url}>{pub.title}</a> : pub.title}
+        </h3>
+        <span class="mono meta">
+          {[t(ui.research.publication, locale), pub.year, pub.venue].filter(Boolean).join(' · ')}
+        </span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .research {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-block: 6rem;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 12.5rem;
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    border: 2px solid var(--ink);
+  }
+
+  .topic {
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .title {
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: 1.3125rem;
+    line-height: 1.2;
+  }
+
+  .meta {
+    margin-top: auto;
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 40rem) {
+    .research {
+      padding-block: 4.5rem;
+    }
+  }
+</style>

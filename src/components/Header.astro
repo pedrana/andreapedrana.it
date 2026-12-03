@@ -1,0 +1,112 @@
+---
+import { locales, homePath, t, type Locale } from '../i18n';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const home = homePath(locale);
+const navItems = [
+  { href: '#percorso', label: ui.nav.journey },
+  { href: '#attrezzatura', label: ui.nav.skills },
+  { href: '#ricerca', label: ui.nav.research },
+  { href: '#corsa', label: ui.nav.running },
+  { href: '#traguardo', label: ui.nav.contact },
+];
+---
+
+<header class="header">
+  <a class="logo" href={home}>A·P</a>
+  <div class="right">
+    <nav aria-label={t(ui.navLabel, locale)}>
+      <ul class="nav mono">
+        {navItems.map((item) => (
+          <li><a href={item.href}>{t(item.label, locale)}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <ul class="lang mono" aria-label={t(ui.langLabel, locale)}>
+      {locales.map((l) => (
+        <li>
+          <a href={homePath(l)} lang={l} hreflang={l} aria-current={l === locale ? 'page' : undefined}>
+            {l.toUpperCase()}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<style>
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+  }
+
+  .logo {
+    padding: 0.625rem 0;
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.75rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .nav a {
+    display: inline-block;
+    padding: 0.625rem 0;
+    text-decoration: none;
+  }
+
+  .nav a:hover {
+    text-decoration: underline;
+  }
+
+  .lang {
+    display: inline-flex;
+    border: 2px solid var(--on-hero);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .lang a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    min-height: 2.5rem;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    text-decoration: none;
+  }
+
+  .lang a[aria-current='page'] {
+    background: var(--on-hero);
+    color: var(--hero);
+  }
+</style>

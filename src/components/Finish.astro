@@ -1,0 +1,130 @@
+---
+import { t, type Locale } from '../i18n';
+import { ui } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer id="traguardo" class="finish">
+  <div class="checkered" aria-hidden="true"></div>
+  <div class="container inner">
+    <div class="cta">
+      <p class="mono kicker">{t(ui.finish.kicker, locale)}</p>
+      <h2 class="title">{t(ui.finish.title, locale)}</h2>
+      <div class="actions">
+        {profile.email ? (
+          <a class="btn btn-solid" href={`mailto:${profile.email}`}>{profile.email}</a>
+        ) : (
+          <a class="btn btn-solid" href={profile.links.linkedin}>{t(ui.finish.linkedinCta, locale)}</a>
+        )}
+        {profile.cvUrl && (
+          <a class="btn btn-outline" href={profile.cvUrl}>
+            {t(ui.finish.cvCta, locale)}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
+          </a>
+        )}
+      </div>
+    </div>
+    <div class="bottom mono">
+      <nav aria-label={t(ui.socialLabel, locale)}>
+        <ul>
+          <li><a href={profile.links.linkedin}>LinkedIn</a></li>
+          <li><a href={profile.links.github}>GitHub</a></li>
+          <li><a href={profile.links.strava}>Strava</a></li>
+        </ul>
+      </nav>
+      <p>© {year} {profile.name}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .finish {
+    background: var(--hero);
+    color: var(--on-hero);
+  }
+
+  .checkered {
+    height: 2rem;
+    background: repeating-conic-gradient(#111111 0 25%, #ffffff 0 50%) 0 0 / 2rem 2rem;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    padding-block: 6rem 2.5rem;
+  }
+
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.75rem;
+  }
+
+  .kicker {
+    font-size: 0.875rem;
+  }
+
+  .title {
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    min-height: 3.5rem;
+    font-size: 1.125rem;
+  }
+
+  .btn-solid {
+    background: var(--on-hero);
+    color: var(--hero);
+  }
+
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hero-line);
+    font-size: 0.875rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
+  .bottom a,
+  .bottom p {
+    display: inline-block;
+    padding: 0.625rem 0;
+  }
+
+  @media (max-width: 40rem) {
+    .inner {
+      padding-block: 4.5rem 2rem;
+    }
+  }
+</style>
