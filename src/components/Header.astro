@@ -22,7 +22,13 @@ const navItems = [
   <a class="logo" href={home}>A·P</a>
   <div class="right">
     <nav aria-label={t(ui.navLabel, locale)}>
-      <ul class="nav mono">
+      <!-- Small screens: the list becomes a dropdown (native popover, closes on Esc or outside tap) -->
+      <button class="menu-btn mono" type="button" popovertarget="site-menu">
+        <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        {t(ui.menu, locale)}
+      </button>
+      <ul id="site-menu" class="nav mono" popover>
         {navItems.map((item) => (
           <li><a href={item.href}>{t(item.label, locale)}</a></li>
         ))}
@@ -39,6 +45,13 @@ const navItems = [
     </ul>
   </div>
 </header>
+
+<script is:inline>
+  // close the dropdown once a section is chosen
+  document.querySelectorAll('#site-menu a').forEach((link) =>
+    link.addEventListener('click', () => document.getElementById('site-menu')?.hidePopover?.()),
+  );
+</script>
 
 <style>
   .header {
@@ -61,7 +74,6 @@ const navItems = [
 
   .right {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1.75rem;
   }
@@ -71,10 +83,21 @@ const navItems = [
     padding: 0;
   }
 
+  /* Wide screens: plain inline list, popover behaviour neutralised */
   .nav {
     display: flex;
     flex-wrap: wrap;
     gap: 0 1.5rem;
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: none;
+    color: inherit;
     font-size: 0.875rem;
   }
 
@@ -86,6 +109,10 @@ const navItems = [
 
   .nav a:hover {
     text-decoration: underline;
+  }
+
+  .menu-btn {
+    display: none;
   }
 
   .lang {
@@ -109,5 +136,80 @@ const navItems = [
   .lang a[aria-current='page'] {
     background: var(--on-hero);
     color: var(--hero);
+  }
+
+  /* Small screens: hamburger button + dropdown panel */
+  @media (max-width: 52rem) {
+    /* language switch first, menu button at the far right */
+    .lang {
+      order: -1;
+    }
+
+    .right {
+      gap: 0.75rem;
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      padding: 0 0.875rem;
+      border: 2px solid var(--on-hero);
+      border-radius: 0.5rem;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .icon-close {
+      display: none;
+    }
+
+    nav:has(.nav:popover-open) .icon-open {
+      display: none;
+    }
+
+    nav:has(.nav:popover-open) .icon-close {
+      display: block;
+    }
+
+    .nav {
+      position: fixed;
+      inset: 5rem var(--gutter) auto;
+      flex-direction: column;
+      gap: 0;
+      padding: 0.5rem 1.5rem;
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--ink);
+      box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.3);
+      font-family: var(--font-sans);
+      font-size: 1.375rem;
+      font-weight: 800;
+      font-stretch: 112%;
+    }
+
+    .nav:not(:popover-open) {
+      display: none;
+    }
+
+    .nav::backdrop {
+      background: rgb(31 27 22 / 0.4);
+    }
+
+    .nav li + li {
+      border-top: 1px solid var(--line);
+    }
+
+    .nav a {
+      display: block;
+      padding: 0.875rem 0;
+    }
   }
 </style>

@@ -10,6 +10,7 @@ export const ui = {
   skipLink: { it: 'Vai al contenuto', en: 'Skip to content' },
   navLabel: { it: 'Principale', en: 'Main' },
   langLabel: { it: 'Lingua', en: 'Language' },
+  menu: { it: 'Menu', en: 'Menu' },
   socialLabel: { it: 'Social', en: 'Social' },
 
   nav: {
