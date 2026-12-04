@@ -62,12 +62,12 @@ export const journey: Stage[] = [
         },
       },
       {
-        title: { it: 'Tutor ed esercitatore', en: 'Teaching assistant' },
+        title: { it: 'Ricerca e didattica', en: 'Research and teaching' },
         org: unibg,
         period: '2017 - 2020',
         description: {
-          it: 'Esercitazioni e tutorato per i corsi di sensori, progettazione dei sistemi elettronici, elettronica e misure industriali, biomedical sensors, smart sensor systems e laboratorio di elettronica.',
-          en: 'Exercise classes and tutoring for courses on sensors, electronic system design, electronics and industrial measurements, biomedical sensors, smart sensor systems and the electronics lab.',
+          it: 'Collaboratore e poi assegnista di ricerca nel 2017: caratterizzazione elettrica di tessuti al grafene, body sensor network e algoritmi di motion capture per un base layer indossabile. Dal 2017 al 2020 tutor ed esercitatore per i corsi di sensori, progettazione dei sistemi elettronici, elettronica e misure industriali, biomedical sensors e smart sensor systems.',
+          en: 'Research assistant, then research fellow in 2017: electrical characterisation of graphene textiles, body sensor networks and motion capture algorithms for a wearable base layer. From 2017 to 2020, teaching assistant for courses on sensors, electronic system design, electronics and industrial measurements, biomedical sensors and smart sensor systems.',
         },
       },
       {
@@ -77,24 +77,6 @@ export const journey: Stage[] = [
         description: {
           it: 'Lezioni e dimostrazioni di laboratorio sullo sviluppo di sistemi elettronici indossabili.',
           en: 'Lectures and lab demonstrations on building wearable electronic systems.',
-        },
-      },
-      {
-        title: { it: 'Assegnista di ricerca', en: 'Research fellow' },
-        org: unibg,
-        period: '2017',
-        description: {
-          it: 'Body sensor network, circuiti flessibili e algoritmi di motion capture per un base layer indossabile altamente automatizzato.',
-          en: 'Body sensor networks, flexible circuits and motion capture algorithms for a highly automated wearable base layer.',
-        },
-      },
-      {
-        title: { it: 'Collaboratore di ricerca', en: 'Research assistant' },
-        org: unibg,
-        period: '2017',
-        description: {
-          it: 'Caratterizzazione elettrica di tessuti al grafene e dei relativi prototipi.',
-          en: 'Electrical characterisation of graphene textiles and their prototypes.',
         },
       },
     ],
