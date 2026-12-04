@@ -32,8 +32,8 @@ export const journey: Stage[] = [
         org: unibg,
         period: '2014 - 2016',
         description: {
-          it: '110/110 con lode. Tesi: “Caratterizzazione e sviluppo di elettronica indossabile per la misura di biopotenziali”.',
-          en: '110/110 cum laude. Thesis: “Characterisation and development of wearable electronics for biopotential measurement”.',
+          it: 'Tesi: “Caratterizzazione e sviluppo di elettronica indossabile per la misura di biopotenziali”.',
+          en: 'Thesis: “Characterisation and development of wearable electronics for biopotential measurement”.',
         },
       },
       {
@@ -57,8 +57,8 @@ export const journey: Stage[] = [
         org: unibg,
         period: '2017 - 2020',
         description: {
-          it: 'Tesi: “Novel wearable sensor systems for cardiovascular monitoring”. Dispositivi elettronici indossabili e miniaturizzati per il monitoraggio di parametri fisiologici (ECG, battito cardiaco) e piattaforme IoT.',
-          en: 'Thesis: “Novel wearable sensor systems for cardiovascular monitoring”. Miniaturised wearable electronics for monitoring physiological parameters (ECG, heart rate) and IoT platforms.',
+          it: 'Tesi: “Novel wearable sensor systems for cardiovascular monitoring”.',
+          en: 'Thesis: “Novel wearable sensor systems for cardiovascular monitoring”.',
         },
       },
       {
@@ -66,8 +66,8 @@ export const journey: Stage[] = [
         org: unibg,
         period: '2017 - 2020',
         description: {
-          it: 'Collaboratore e poi assegnista di ricerca nel 2017: caratterizzazione elettrica di tessuti al grafene, body sensor network e algoritmi di motion capture per un base layer indossabile. Dal 2017 al 2020 tutor ed esercitatore per i corsi di sensori, progettazione dei sistemi elettronici, elettronica e misure industriali, biomedical sensors e smart sensor systems.',
-          en: 'Research assistant, then research fellow in 2017: electrical characterisation of graphene textiles, body sensor networks and motion capture algorithms for a wearable base layer. From 2017 to 2020, teaching assistant for courses on sensors, electronic system design, electronics and industrial measurements, biomedical sensors and smart sensor systems.',
+          it: 'Progettazione di circuiti stampati per prototipi di sensori indossabili, ricerca su tessuti al grafene, body sensor network e motion capture. Tutor ed esercitatore per i corsi di elettronica e sensori.',
+          en: 'PCB design for wearable sensor prototypes, research on graphene textiles, body sensor networks and motion capture. Teaching assistant for electronics and sensors courses.',
         },
       },
       {
@@ -91,8 +91,8 @@ export const journey: Stage[] = [
         org: '221e',
         period: '2020 - 2021',
         description: {
-          it: 'Ricerca e sviluppo di firmware per microcontrollori ST su sistemi indossabili e di monitoraggio industriale. Progettazione di circuiti stampati, analisi dei dati e algoritmi per sensori inerziali e parametri fisiologici.',
-          en: 'Firmware research and development for ST microcontrollers in wearable and industrial monitoring systems. PCB design, data analysis and algorithms for inertial sensors and physiological parameters.',
+          it: 'Firmware per microcontrollori ST su sistemi indossabili e industriali, analisi dei dati e algoritmi per sensori inerziali e parametri fisiologici.',
+          en: 'Firmware for ST microcontrollers in wearable and industrial systems, data analysis and algorithms for inertial sensors and physiological parameters.',
         },
       },
       {

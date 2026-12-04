@@ -9,33 +9,43 @@ interface Props {
 
 const { locale } = Astro.props;
 const pad = (n: number) => String(n).padStart(2, '0');
+const meta = (pub: (typeof publications)[number]) =>
+  [t(pub.thesis ? ui.research.thesis : ui.research.publication, locale), pub.year, pub.venue && t(pub.venue, locale)]
+    .filter(Boolean)
+    .join(' · ');
 ---
 
-<section id="ricerca" class="container research" aria-labelledby="research-title">
-  <div class="head">
-    <h2 id="research-title" class="section-title">{t(ui.research.title, locale)}</h2>
-    <p class="section-intro">{t(ui.research.intro, locale)}</p>
-  </div>
-  <ol class="grid">
-    {publications.map((pub, i) => (
-      <li class:list={['card', { linked: pub.url }]}>
-        <span class="mono topic">{pad(i + 1)} · {t(pub.topic, locale)}</span>
-        <h3 class="title">
-          {pub.url ? <a href={pub.url}>{pub.title}</a> : pub.title}
-        </h3>
-        <span class="mono meta">
-          <span>{[t(pub.thesis ? ui.research.thesis : ui.research.publication, locale), pub.year, pub.venue && t(pub.venue, locale)].filter(Boolean).join(' · ')}</span>
+<section id="ricerca" class="research" aria-labelledby="research-title">
+  <div class="container inner">
+    <div class="head">
+      <h2 id="research-title" class="section-title">{t(ui.research.title, locale)}</h2>
+      <p class="section-intro">{t(ui.research.intro, locale)}</p>
+    </div>
+    <ol class="list">
+      {publications.map((pub, i) => (
+        <li class:list={['row', { linked: pub.url }]}>
+          <span class="mono num" aria-hidden="true">{pad(i + 1)}</span>
+          <div class="body">
+            <h3 class="title">
+              {pub.url ? <a href={pub.url}>{pub.title}</a> : pub.title}
+            </h3>
+            <p class="mono meta">{meta(pub)}</p>
+          </div>
           {pub.url && (
             <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
           )}
-        </span>
-      </li>
-    ))}
-  </ol>
+        </li>
+      ))}
+    </ol>
+  </div>
 </section>
 
 <style>
   .research {
+    background: var(--alt);
+  }
+
+  .inner {
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
@@ -48,55 +58,50 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: 0.75rem;
   }
 
-  .grid {
+  .list {
     list-style: none;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: 1rem;
+    border-top: 2px solid var(--ink);
   }
 
-  /* with two or more columns, every card is as tall as the tallest one */
-  @media (min-width: 42rem) {
-    .grid {
-      grid-auto-rows: 1fr;
-    }
-  }
-
-  .card {
+  .row {
     position: relative;
     display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    min-height: 12.5rem;
-    padding: 1.75rem;
-    border-radius: var(--radius);
-    border: 2px solid var(--ink);
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .topic {
+  .num {
+    flex: none;
+    width: 2rem;
     font-size: 0.8125rem;
-    text-transform: uppercase;
     color: var(--muted);
   }
 
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
   .title {
-    font-weight: 800;
-    font-stretch: 112%;
-    font-size: 1.3125rem;
-    line-height: 1.2;
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.3;
   }
 
   .title a {
     text-decoration: none;
   }
 
-  /* the whole card is the link target */
+  /* the whole row is the link target */
   .title a::after {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: inherit;
   }
 
   .title a:focus-visible {
@@ -105,24 +110,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .linked:focus-within {
     outline: 3px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  .linked {
-    transition: background-color 0.2s ease;
-  }
-
-  .linked:hover {
-    background: var(--alt);
+    outline-offset: 2px;
   }
 
   .meta {
-    margin-top: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1rem;
     font-size: 0.8125rem;
+    color: var(--muted);
   }
 
   .arrow {
@@ -135,15 +128,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .linked,
     .arrow {
       transition: none;
     }
   }
 
   @media (max-width: 40rem) {
-    .research {
+    .inner {
       padding-block: 4.5rem;
+    }
+
+    .row {
+      gap: 1rem;
+    }
+
+    .num {
+      display: none;
     }
   }
 </style>

@@ -1,0 +1,188 @@
+---
+import { t, type Locale } from '../i18n';
+import { ui } from '../i18n/ui';
+import { projects } from '../data/projects';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section id="progetti" class="container projects" aria-labelledby="projects-title">
+  <div class="head">
+    <h2 id="projects-title" class="section-title">{t(ui.projects.title, locale)}</h2>
+    <p class="section-intro">{t(ui.projects.intro, locale)}</p>
+  </div>
+  <ul class="grid">
+    {projects.map((item) => (
+      <li class:list={['card', { featured: item.featured, linked: item.url }]}>
+        <span class="mono kind">
+          {t(item.kind === 'project' ? ui.projects.project : ui.projects.course, locale)} · {t(item.year, locale)}
+        </span>
+        <h3 class="title">
+          {item.url ? <a href={item.url}>{item.title}</a> : item.title}
+        </h3>
+        <p class="context">{t(item.context, locale)}</p>
+        <p class="description">{t(item.description, locale)}</p>
+        {item.url && (
+          <span class="mono link">
+            <span>{item.url.replace(/^https?:\/\//, '')}</span>
+            <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </span>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-block: 6rem;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  /* the project takes the whole row, the courses share the next one */
+  @media (min-width: 42rem) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .featured {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    border: 2px solid var(--ink);
+  }
+
+  .featured {
+    gap: 1rem;
+    padding: 2.25rem;
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .kind {
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .featured .kind {
+    color: var(--accent);
+  }
+
+  .title {
+    font-weight: 800;
+    font-stretch: 112%;
+    font-size: 1.3125rem;
+    line-height: 1.2;
+  }
+
+  .featured .title {
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .context {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .description {
+    color: var(--muted);
+  }
+
+  .featured .description {
+    max-width: 48rem;
+    font-size: 1.0625rem;
+    color: inherit;
+    opacity: 0.85;
+  }
+
+  .title a {
+    text-decoration: none;
+  }
+
+  /* the whole card is the link target */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .linked:focus-within {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .link {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .featured .link {
+    color: var(--accent);
+  }
+
+  .arrow {
+    flex: none;
+    transition: transform 0.2s ease;
+  }
+
+  .linked:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrow {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .projects {
+      padding-block: 4.5rem;
+    }
+
+    .featured {
+      padding: 1.75rem;
+    }
+  }
+</style>

@@ -17,8 +17,9 @@ export const ui = {
     about: { it: 'Chi sono', en: 'About' },
     journey: { it: 'Percorso', en: 'Journey' },
     skills: { it: 'Competenze', en: 'Skills' },
-    research: { it: 'Ricerca', en: 'Research' },
     running: { it: 'Corsa', en: 'Running' },
+    projects: { it: 'Progetti', en: 'Projects' },
+    research: { it: 'Ricerca', en: 'Research' },
     contact: { it: 'Contatti', en: 'Contact' },
   },
 
@@ -61,11 +62,21 @@ export const ui = {
     colDate: { it: 'Data', en: 'Date' },
   },
 
+  projects: {
+    title: { it: 'Progetti', en: 'Projects' },
+    intro: {
+      it: 'Il lavoro più recente, tra sviluppo e divulgazione.',
+      en: 'Recent work, from building software to teaching it.',
+    },
+    project: { it: 'Progetto', en: 'Project' },
+    course: { it: 'Corso', en: 'Course' },
+  },
+
   research: {
     title: { it: 'Ricerca', en: 'Research' },
     intro: {
-      it: 'Dagli anni del dottorato: sensori indossabili, tessuti conduttivi, telemedicina.',
-      en: 'From my PhD years: wearable sensors, conductive textiles, telemedicine.',
+      it: 'Una selezione dagli anni del dottorato: sensori indossabili, tessuti conduttivi, telemedicina.',
+      en: 'A selection from my PhD years: wearable sensors, conductive textiles, telemedicine.',
     },
     publication: { it: 'Pubblicazione', en: 'Paper' },
     thesis: { it: 'Tesi di dottorato', en: 'PhD thesis' },
