@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "strava": "node --env-file-if-exists=.env scripts/strava-ytd.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

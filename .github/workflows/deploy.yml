@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # daily rebuild to refresh this year's running km from Strava
+  schedule:
+    - cron: '0 4 * * *'
 
 permissions:
   contents: read
@@ -20,6 +23,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Update running km from Strava
+        run: node scripts/strava-ytd.mjs
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
       - name: Build with Astro
         uses: withastro/action@v6
 
